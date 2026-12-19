@@ -129,7 +129,8 @@ nav a:hover { color: var(--gold); }
 .clients-inner { max-width: 1000px; margin: 0 auto; }
 .clients-row { display: flex; gap: 60px; margin-top: 32px; flex-wrap: wrap; }
 .client { display: flex; align-items: center; gap: 20px; }
-.client-logo.lords {
+.client-logo.lords,
+.client-logo.trescon {
   width: 56px; height: 56px; background: var(--dark); border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   color: var(--gold); font-weight: 600; font-size: 16px;
@@ -176,23 +177,48 @@ nav a:hover { color: var(--gold); }
   font-family: 'Cormorant Garamond', serif;
   font-size: 48px; font-weight: 400;
 }
-.work-main {
-  max-width: 1440px; margin: 0 auto;
-  display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px;
+.work-grid {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
 }
-.work-featured img, .work-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.work-featured { position: relative; }
-.work-featured img { height: 680px; }
-.work-secondary { display: flex; flex-direction: column; gap: 16px; }
-.work-card { position: relative; }
-.work-card img { height: 332px; }
+.work-card {
+  position: relative;
+  cursor: pointer;
+}
+.work-card img {
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  display: block;
+}
 .work-info {
-  position: absolute; bottom: 0; left: 0; right: 0; padding: 28px;
-  background: linear-gradient(transparent, rgba(0,0,0,0.6)); color: #fff;
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 28px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.6));
+  color: #fff;
 }
-.work-info span { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; color: var(--gold-light); }
-.work-info h3 { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 400; margin-top: 4px; }
-.work-info p { font-size: 14px; opacity: 0.85; margin-top: 4px; }
+.work-info span {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  color: var(--gold-light);
+}
+.work-info h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 400;
+  margin-top: 4px;
+}
+.work-info p {
+  font-size: 14px;
+  opacity: 0.85;
+  margin-top: 4px;
+}
 
 /* Approach */
 .approach { padding: 120px 48px; background: var(--dark); color: #f7f4ef; }
@@ -266,14 +292,131 @@ nav a:hover { color: var(--gold); }
 .footer-social a { color: var(--gold); transition: opacity 0.2s; }
 .footer-social a:hover { opacity: 0.7; }
 
+/* Project Modal */
+.project-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  overflow-y: auto;
+}
+
+.project-modal-content {
+  background: #fff;
+  max-width: 1100px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  border-radius: 4px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  background: rgba(0,0,0,0.4);
+  border: none;
+  font-size: 32px;
+  color: #fff;
+  cursor: pointer;
+  z-index: 10;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.modal-gallery {
+  position: relative;
+  background: #0f0f0f;
+}
+
+.modal-gallery img {
+  width: 100%;
+  max-height: 60vh;
+  object-fit: contain;
+  display: block;
+}
+
+.gallery-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  border: none;
+  color: #fff;
+  font-size: 36px;
+  width: 48px;
+  height: 48px;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.gallery-nav.prev { left: 16px; }
+.gallery-nav.next { right: 16px; }
+
+.gallery-dots {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.gallery-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+  cursor: pointer;
+}
+
+.gallery-dots span.active {
+  background: var(--gold);
+}
+
+.modal-info {
+  padding: 40px 48px;
+}
+
+.modal-info h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+
+.modal-location {
+  color: var(--gold);
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  margin-bottom: 24px;
+}
+
+.modal-intro p {
+  color: #4a4540;
+  line-height: 1.75;
+  margin-bottom: 16px;
+  font-size: 15px;
+}
+
+/* Responsive */
 @media (max-width: 1000px) {
   .hero { grid-template-columns: 1fr; padding-top: 78px; }
   .hero-content { padding: 60px 32px; }
   .hero h1 { font-size: 56px; }
   .hero-image img { min-height: 50vh; }
-  .intro-inner, .work-main, .approach-grid, .areas-inner { grid-template-columns: 1fr; gap: 40px; }
-  .work-featured img { height: 400px; }
-  .work-card img { height: 280px; }
+  .intro-inner, .approach-grid, .areas-inner { grid-template-columns: 1fr; gap: 40px; }
+  .work-grid { grid-template-columns: 1fr; }
+  .work-card img { height: 360px; }
   .quote-contact { flex-direction: column; gap: 16px; }
   nav { display: none; }
   .header-inner, .intro, .work, .approach, .services, .areas, .footer, .clients, .video-section, .process, .quote {
@@ -283,6 +426,13 @@ nav a:hover { color: var(--gold); }
   .footer-left { align-items: center; }
   .logo-text { display: none; }
   .logo img { height: 44px; }
+}
+
+@media (max-width: 768px) {
+  .project-modal { padding: 0; }
+  .project-modal-content { max-height: 100vh; border-radius: 0; }
+  .modal-info { padding: 24px; }
+  .modal-gallery img { max-height: 50vh; }
 }
 
 @media (max-width: 600px) {

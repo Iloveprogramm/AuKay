@@ -1,6 +1,58 @@
+import { useState } from 'react'
 import './App.css'
 
+import mariposa1 from './assets/projects/mariposa/01-facade.jpg'
+import mariposa2 from './assets/projects/mariposa/02-stair.jpg'
+import mariposa3 from './assets/projects/mariposa/03-exterior.jpg'
+import mariposa4 from './assets/projects/mariposa/04-kitchen.jpg'
+import mariposa5 from './assets/projects/mariposa/05-living-view.jpg'
+import mariposa6 from './assets/projects/mariposa/06-interior.jpg'
+import mariposa7 from './assets/projects/mariposa/07-building.jpg'
+import mariposa8 from './assets/projects/mariposa/08-hallway.jpg'
+import mariposa9 from './assets/projects/mariposa/09-exterior-2.jpg'
+
+import avra1 from './assets/projects/avra/01-exterior.jpg'
+
+const projects = [
+  {
+    id: 'avra',
+    title: 'Avra',
+    location: 'Bondi Beach',
+    type: 'New Apartment',
+    status: 'In Progress',
+    images: [avra1],
+    intro: `Avra is a new residential development at Bondi Beach. Aukay Prime is currently carrying out the full interior painting package across the apartments.
+
+The project is under construction, with painting works progressing in coordination with the builder. Surfaces are being prepared and finished to specification, with attention to detailing and clean site practice.`,
+  },
+  {
+    id: 'mariposa',
+    title: 'Mariposa',
+    location: 'Bondi Beach',
+    type: 'Heritage Restoration',
+    status: 'Completed',
+    images: [mariposa1, mariposa2, mariposa3, mariposa4, mariposa5, mariposa6, mariposa7, mariposa8, mariposa9],
+    intro: `Two 1930s Art Deco facades at 246–248 Campbell Parade were fully retained, while the building behind them was demolished and rebuilt. The project delivered eleven boutique apartments behind the protected heritage frontage.
+
+Aukay Prime carried out the complete interior painting package for the new apartments. Working within the newly constructed structure, we prepared surfaces and applied the specified systems, ensuring proper adhesion and clean detailing throughout.
+
+The project was designed by Luigi Rosselli Architects, with interiors by Handelsmann + Khaw, and built by Trescon. We completed all interior painting works once the structure was ready for finishing.`,
+  },
+]
+
 function App() {
+  const [selectedProject, setSelectedProject] = useState(null)
+  const [lightboxIndex, setLightboxIndex] = useState(0)
+
+  const openProject = (project) => {
+    setSelectedProject(project)
+    setLightboxIndex(0)
+  }
+
+  const closeProject = () => {
+    setSelectedProject(null)
+  }
+
   return (
     <div className="app">
       <header className="header">
@@ -36,7 +88,6 @@ function App() {
         </div>
         <div className="hero-image">
           <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80" alt="Architectural home" />
-          <div className="hero-image-caption">Lords Group · Bondi Junction</div>
         </div>
       </section>
 
@@ -66,6 +117,13 @@ function App() {
               <div>
                 <h3>Lords Group</h3>
                 <p>Three-level apartment · Bondi Junction · In progress</p>
+              </div>
+            </div>
+            <div className="client">
+              <div className="client-logo trescon">TC</div>
+              <div>
+                <h3>Trescon</h3>
+                <p>Mariposa · Bondi Beach · Completed</p>
               </div>
             </div>
             <div className="client">
@@ -128,7 +186,7 @@ function App() {
           <p className="section-label">On Site</p>
           <div className="video-placeholder">
             <div className="video-play">▶</div>
-            <p>Project walkthrough · Bondi Junction</p>
+            <p>Project walkthrough · Bondi Beach</p>
           </div>
           <p className="video-note">Video coming soon.</p>
         </div>
@@ -139,33 +197,70 @@ function App() {
           <p className="section-label">Selected Work</p>
           <h2>Recent projects</h2>
         </div>
-        <div className="work-main">
-          <div className="work-featured">
-            <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1600&q=80" alt="Bondi Junction apartment" />
-            <div className="work-info">
-              <span>New Apartment</span>
-              <h3>Bondi Junction</h3>
-              <p>Full interior package · Lords Group</p>
-            </div>
-          </div>
-          <div className="work-secondary">
-            <div className="work-card">
-              <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80" alt="Rose Bay house" />
+        <div className="work-grid">
+          {projects.map(project => (
+            <div 
+              key={project.id} 
+              className="work-card"
+              onClick={() => openProject(project)}
+            >
+              <img src={project.images[0]} alt={project.title} />
               <div className="work-info">
-                <span>New House</span>
-                <h3>Rose Bay</h3>
+                <span>{project.type} · {project.status}</span>
+                <h3>{project.title}</h3>
+                <p>{project.location}</p>
               </div>
             </div>
-            <div className="work-card">
-              <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="North Shore duplex" />
-              <div className="work-info">
-                <span>Duplex</span>
-                <h3>North Shore</h3>
+          ))}
+        </div>
+      </section>
+
+      {selectedProject && (
+        <div className="project-modal" onClick={closeProject}>
+          <div className="project-modal-content" onClick={e => e.stopPropagation()}>
+            <button className="modal-close" onClick={closeProject}>×</button>
+            
+            <div className="modal-gallery">
+              <img 
+                src={selectedProject.images[lightboxIndex]} 
+                alt={`${selectedProject.title} ${lightboxIndex + 1}`} 
+              />
+              {selectedProject.images.length > 1 && (
+                <>
+                  <button 
+                    className="gallery-nav prev"
+                    onClick={() => setLightboxIndex(i => (i - 1 + selectedProject.images.length) % selectedProject.images.length)}
+                  >‹</button>
+                  <button 
+                    className="gallery-nav next"
+                    onClick={() => setLightboxIndex(i => (i + 1) % selectedProject.images.length)}
+                  >›</button>
+                </>
+              )}
+              <div className="gallery-dots">
+                {selectedProject.images.map((_, i) => (
+                  <span 
+                    key={i} 
+                    className={i === lightboxIndex ? 'active' : ''}
+                    onClick={() => setLightboxIndex(i)}
+                  />
+                ))}
+              </div>
+            </div>
+
+            <div className="modal-info">
+              <span className="section-label">{selectedProject.type} · {selectedProject.status}</span>
+              <h2>{selectedProject.title}</h2>
+              <p className="modal-location">{selectedProject.location}</p>
+              <div className="modal-intro">
+                {selectedProject.intro.split('\n\n').map((para, i) => (
+                  <p key={i}>{para}</p>
+                ))}
               </div>
             </div>
           </div>
         </div>
-      </section>
+      )}
 
       <section className="approach">
         <div className="approach-inner">
